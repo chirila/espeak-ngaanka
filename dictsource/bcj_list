@@ -1,0 +1,42 @@
+// This file is UTF8 encoded
+// Spelling to phoneme rules for Bardi
+
+// Explicitly set phoneme table to bcj
+
+// Letters
+a	@
+aa	a:
+b	b@
+d	d@
+g	g@
+i	i
+ii	i:
+j	j@
+k	g@
+l	l@
+m	@m
+n	@n
+ng	N@
+o	o
+oo	o
+r	r
+rr	R
+w	w@
+y	j@
+
+
+// Numbers
+
+_0  najing
+_1  arinyji
+_2  guy@r@
+_3  iRJar
+
+// unstressed items
+
+gala    g@l@
+
+// words with long u:
+
+gooloo	ku:lu
+oola	u:la

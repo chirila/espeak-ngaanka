@@ -1,0 +1,171 @@
+//====================================================
+//  Bardi
+//====================================================
+// Phonemes for bardi
+// Modeled on ph_gujarati, ph_hindi and ph_hawaiian
+// First draft, Claire Bowern, July 16 2024
+
+
+// Vowels
+ 
+phoneme @
+  vwl starttype #@ endtype #@
+  unstressed
+  length 140
+  IF prevPh(@) THEN
+    InsertPhoneme(_|)
+  ENDIF
+  FMT(vowel/@_low)
+endphoneme
+
+phoneme a
+  vwl starttype #a endtype #a
+  length 180
+  IF prevPh(a) THEN
+    InsertPhoneme(_|)
+  ENDIF
+  ChangeIfUnstressed(a/)
+  FMT(vowel/a)
+endphoneme
+
+
+phoneme i
+  vwl starttype #i endtype #i
+  length 180
+  IF prevPh(i) THEN
+    InsertPhoneme(_|)
+  ENDIF
+  FMT(vowel/i_6)
+endphoneme
+
+
+phoneme O
+  vwl starttype #o endtype #o
+  length 180
+  IF prevPh(#o) THEN
+    InsertPhoneme(_|)
+  ENDIF
+  FMT(vowel/oo)
+endphoneme
+
+
+phoneme o
+  vwl starttype #o endtype #o
+  length 180
+  IF prevPh(#o) THEN
+    InsertPhoneme(_|)
+  ENDIF
+  FMT(vowel/o)
+endphoneme
+
+phoneme u
+  vwl starttype #u endtype #u
+  length 180
+  IF prevPh(u) THEN
+    InsertPhoneme(_|)
+  ENDIF
+  FMT(vowel/u)
+endphoneme
+
+phoneme aI
+  vwl starttype #a endtype #i
+  length 240
+  IF prevPh(isVowel) THEN
+    InsertPhoneme(_|)
+  ENDIF
+  IF nextPh(isVowel) THEN
+    AppendPhoneme(_|)
+  ENDIF
+  FMT(vdiph/ai)
+endphoneme
+
+phoneme a:
+  vwl starttype #a endtype #a
+  length 310
+  lng
+  FMT(vwl_lv/aa, 90)
+endphoneme
+
+phoneme i:
+  vwl  starttype #i  endtype #i
+  length 270
+  FMT(vowel/i)
+endphoneme
+
+phoneme u:
+  vwl  starttype #u  endtype #u
+  length 280
+  FMT(vowel/u_6)
+endphoneme
+
+
+phoneme d   // English [d]
+  import_phoneme base1/d
+  voicingswitch t
+endphoneme
+
+// Consonants
+
+phoneme k
+  vls vel stp
+  voicingswitch g
+  lengthmod 2
+  Vowelin f1=0  f2=2300 200 300  f3=-200 80
+  Vowelout f1=0 f2=2300 300 400  f3=-200 80  rms=20
+
+  WAV(ustop/k)
+endphoneme
+
+phoneme c
+  vls pal stp pzd
+  voicingswitch J
+  lengthmod 2
+  Vowelin f1=0  f2=2700 400 600  f3=300 80 rate len=70
+  Vowelout f1=1  f2=2700 400 600  f3=200 70 len=50 colr=1
+  WAV(ustop/c, 150)
+  // WAV(ustop/tsh_unasp)
+endphoneme
+
+
+// retroflex plosives
+//===================
+
+phoneme t.
+  vls rfx stp
+  lengthmod 2
+  ipa ʈ
+  voicingswitch d.
+  Vowelin f1=0  f2=1800 -300 300  f3=-400 80
+  Vowelout f1=0 f2=1800 -300 250  f3=-400 80  rms=20 colr=2
+  WAV(ustop/t_short)
+endphoneme
+
+
+phoneme d.
+  vcd rfx stp
+  lengthmod 5
+  voicingswitch t.
+  ipa ɖ
+  Vowelin f1=1  f2=1800 -300 300  f3=-400 80
+  Vowelout f1=1 f2=1800 -300 300  f3=-400 80 colr=2
+
+  IF PreVoicing THEN
+    FMT(d/xdr)
+  ENDIF
+
+  IF nextPh(isPause2) THEN
+    FMT(d/d_) addWav(x/d_)
+  ENDIF
+
+  FMT(d/dr) addWav(x/d)
+endphoneme
+
+
+phoneme R2   // this is [R] from Slovak/Czech for word final trills
+  liquid trl
+  lengthmod 6
+  ipa r
+  Vowelin  f1=0  f2=1700 -300 300  f3=-300 80
+  Vowelout f1=2  f2=1700 -300 300  f3=-300 80 brk
+  FMT(r3/r_trill) addWav(r3/r_trill.wav, 50)
+endphoneme
