@@ -61,6 +61,9 @@ endphoneme
 phoneme u
   vwl starttype #u endtype #u
   length 180
+  IF prevPh(R) THEN   // longer after rr, otherwise it is mostly glide and sounds indistinct
+    length 260
+  ENDIF
   IF prevPh(u) THEN
     InsertPhoneme(_|)
   ENDIF
@@ -220,7 +223,7 @@ phoneme d.
 endphoneme
 
 
-phoneme R    // rr: a single short tap before a vowel, otherwise a short trill (two contacts)
+phoneme R    // rr: a short trill (two contacts); the shorter version is used before a vowel
   liquid trl
   lengthmod 3
   ipa r
@@ -228,7 +231,7 @@ phoneme R    // rr: a single short tap before a vowel, otherwise a short trill (
   Vowelout f1=2  f2=1600 -300 300  f3=-200 80 len=20 brk
 
   IF nextPh(isVowel) THEN
-    FMT(d/tap1)
+    FMT(r3/r_trill_short)     // for a single tap, use d/tap1
   ENDIF
   FMT(r3/r_trill) addWav(r3/r_trill3.wav, 60)
 endphoneme
