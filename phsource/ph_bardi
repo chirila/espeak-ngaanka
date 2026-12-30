@@ -217,9 +217,54 @@ phoneme n^ // Spanish **ñ**
   ENDIF
 endphoneme
 
-phoneme N
-  import_phoneme base1/N
-  nopause
+phoneme N    // as base1/N, except at the start of a word
+  vcd vel nas nopause
+  Vowelout f1=3 f2=2300 300 400  f3=-200 80  len=40 rms=20 brk
+  lengthmod 8
+
+  IF KlattSynth THEN
+    Vowelin f1=0 f2=2100 50 300 f3=0 80
+    IF nextPh(isPause2) THEN
+      FMT(klatt/nn_)
+    ENDIF
+    FMT(klatt/nn)
+  ENDIF
+
+  IF thisPh(isWordStart) THEN
+    // nn/nna etc have F2 at 2550 Hz and a long glide down to the vowel, which sounds like [n^]
+    NextVowelStarts
+      VowelStart(nn/nn@_bcj)
+      VowelStart(nn/nna_bcj)
+      VowelStart(nn/nne_bcj)
+      VowelStart(nn/nni_bcj)
+      VowelStart(nn/nno_bcj)
+      VowelStart(nn/nnu_bcj)
+    EndSwitch
+    IF prevPh(isPause) THEN
+      FMT(nn/_nn_bcj)
+    ENDIF
+  ELSE
+    NextVowelStarts
+      VowelStart(nn/nn@)
+      VowelStart(nn/nna)
+      VowelStart(nn/nne)
+      VowelStart(nn/nni)
+      VowelStart(nn/nno)
+      VowelStart(nn/nnu)
+    EndSwitch
+  ENDIF
+
+  IF prevPh(#i) THEN
+    VowelEnding(nn/inn, -40)
+  ENDIF
+
+  IF prevPh(isNotVowel) AND nextPhW(isLiquid) THEN
+    FMT(nn/nnj)
+  ELIF prevPh(isPause) THEN
+    FMT(nn/_nn)
+  ELIF nextPh(isNotVowel) THEN
+    FMT(nn/nn_)
+  ENDIF
 endphoneme
 
 phoneme l

@@ -1,0 +1,644 @@
+//====================================================
+//  English loanwords in Bardi
+//====================================================
+// Phoneme table "en-bcj". Words which contain a letter that Bardi does not use are looked
+// up in the English dictionary (see the "_^_EN" rules in dictsource/bcj_rules), and this
+// table then replaces each English sound by a Bardi one. ph_bardi is included first, so
+// the replacements are the same sounds as in Bardi words.
+//
+// As in Bardi words, stops are voiceless at the start and end of a word, and voiced elsewhere.
+//
+// Where one English sound becomes two Bardi ones (house, boy, bottle), InsertPhoneme gives
+// the first and ChangePhoneme the second. (AppendPhoneme is lost if the phoneme is changed.)
+
+
+// Vowels: English vowels -> the Bardi vowels a, aa, i, ii, oo, oo (long), o, and ay
+//==================================================================================
+phoneme a/   // unstressed [a], as in base2
+  vwl starttype #@ endtype #@
+  length 190
+  FMT(vowel/a#)
+endphoneme
+
+// about, sister, the
+phoneme @
+  vwl starttype #a endtype #a
+  unstressed
+  ChangePhoneme(a)
+endphoneme
+
+phoneme 3
+  vwl starttype #a endtype #a
+  unstressed
+  ChangePhoneme(a)
+endphoneme
+
+phoneme @2
+  vwl starttype #a endtype #a
+  unstressed
+  ChangePhoneme(a)
+endphoneme
+
+phoneme @5
+  vwl starttype #a endtype #a
+  unstressed
+  ChangePhoneme(a)
+endphoneme
+
+phoneme a#
+  vwl starttype #a endtype #a
+  unstressed
+  ChangePhoneme(a)
+endphoneme
+
+phoneme a#2
+  vwl starttype #a endtype #a
+  unstressed
+  ChangePhoneme(a)
+endphoneme
+
+phoneme @#
+  vwl starttype #a endtype #a
+  unstressed
+  ChangePhoneme(a)
+endphoneme
+
+// very short vowel inside some consonant groups
+phoneme @-
+  vwl starttype #a endtype #a
+  unstressed
+  ChangePhoneme(a)
+endphoneme
+
+// cup, cat
+phoneme V
+  vwl starttype #a endtype #a
+  ChangePhoneme(a)
+endphoneme
+
+phoneme aa
+  vwl starttype #a endtype #a
+  ChangePhoneme(a)
+endphoneme
+
+phoneme a2
+  vwl starttype #a endtype #a
+  ChangePhoneme(a)
+endphoneme
+
+// car, father
+phoneme A:
+  vwl starttype #a endtype #a
+  ChangePhoneme(a:)
+endphoneme
+
+phoneme A@
+  vwl starttype #a endtype #a
+  ChangePhoneme(a:)
+endphoneme
+
+phoneme A#
+  vwl starttype #a endtype #a
+  ChangePhoneme(a:)
+endphoneme
+
+phoneme A~
+  vwl starttype #a endtype #a
+  ChangePhoneme(a:)
+endphoneme
+
+// church, bird
+phoneme 3:
+  vwl starttype #a endtype #a
+  ChangePhoneme(a:)
+endphoneme
+
+phoneme IR
+  vwl starttype #a endtype #a
+  ChangePhoneme(a:)
+endphoneme
+
+phoneme VR
+  vwl starttype #a endtype #a
+  ChangePhoneme(a:)
+endphoneme
+
+// wanted, happy
+phoneme I2
+  vwl starttype #i endtype #i
+  unstressed
+  ChangePhoneme(i)
+endphoneme
+
+phoneme I#
+  vwl starttype #i endtype #i
+  unstressed
+  ChangePhoneme(i)
+endphoneme
+
+phoneme I2#
+  vwl starttype #i endtype #i
+  unstressed
+  ChangePhoneme(i)
+endphoneme
+
+// fish
+phoneme I
+  vwl starttype #i endtype #i
+  ChangePhoneme(i)
+endphoneme
+
+// bed
+phoneme E
+  vwl starttype #i endtype #i
+  ChangePhoneme(i)
+endphoneme
+
+phoneme E#
+  vwl starttype #i endtype #i
+  ChangePhoneme(i)
+endphoneme
+
+phoneme E2
+  vwl starttype #i endtype #i
+  ChangePhoneme(i)
+endphoneme
+
+phoneme e
+  vwl starttype #i endtype #i
+  ChangePhoneme(i)
+endphoneme
+
+phoneme e#
+  vwl starttype #i endtype #i
+  ChangePhoneme(i)
+endphoneme
+
+// ear, chair
+phoneme i@
+  vwl starttype #i endtype #i
+  ChangePhoneme(i:)
+endphoneme
+
+phoneme i@3
+  vwl starttype #i endtype #i
+  ChangePhoneme(i:)
+endphoneme
+
+phoneme e@
+  vwl starttype #i endtype #i
+  ChangePhoneme(i:)
+endphoneme
+
+phoneme e:
+  vwl starttype #i endtype #i
+  ChangePhoneme(i:)
+endphoneme
+
+// shop
+phoneme 0
+  vwl starttype #o endtype #o
+  ChangePhoneme(O)
+endphoneme
+
+phoneme 0#
+  vwl starttype #o endtype #o
+  ChangePhoneme(O)
+endphoneme
+
+phoneme 02
+  vwl starttype #o endtype #o
+  ChangePhoneme(O)
+endphoneme
+
+phoneme O2
+  vwl starttype #o endtype #o
+  ChangePhoneme(O)
+endphoneme
+
+// horse
+phoneme O:
+  vwl starttype #o endtype #o
+  ChangePhoneme(O)
+endphoneme
+
+phoneme O@
+  vwl starttype #o endtype #o
+  ChangePhoneme(O)
+endphoneme
+
+phoneme o@
+  vwl starttype #o endtype #o
+  ChangePhoneme(O)
+endphoneme
+
+phoneme o:
+  vwl starttype #o endtype #o
+  ChangePhoneme(O)
+endphoneme
+
+phoneme O~
+  vwl starttype #o endtype #o
+  ChangePhoneme(O)
+endphoneme
+
+// boat
+phoneme oU
+  vwl starttype #o endtype #o
+  ChangePhoneme(O)
+endphoneme
+
+phoneme oU#
+  vwl starttype #o endtype #o
+  ChangePhoneme(O)
+endphoneme
+
+// book
+phoneme U
+  vwl starttype #u endtype #u
+  ChangePhoneme(u)
+endphoneme
+
+// tour
+phoneme U@
+  vwl starttype #u endtype #u
+  ChangePhoneme(u:)
+endphoneme
+
+// paper
+phoneme eI
+  vwl starttype #a endtype #i
+  ChangePhoneme(aI)
+endphoneme
+
+// boy
+phoneme OI
+  vwl starttype #o endtype #o
+  InsertPhoneme(O)
+  ChangePhoneme(j)
+endphoneme
+
+// house, flour
+phoneme aU
+  vwl starttype #a endtype #a
+  InsertPhoneme(a)
+  ChangePhoneme(w)
+endphoneme
+
+phoneme aU@
+  vwl starttype #a endtype #a
+  InsertPhoneme(a)
+  ChangePhoneme(w)
+endphoneme
+
+// fire
+phoneme aI@
+  vwl starttype #a endtype #i
+  InsertPhoneme(aI)
+  ChangePhoneme(a/)
+endphoneme
+
+phoneme aI3
+  vwl starttype #a endtype #i
+  InsertPhoneme(aI)
+  ChangePhoneme(a/)
+endphoneme
+
+// bottle
+phoneme @L
+  vwl starttype #a endtype #a
+  unstressed
+  InsertPhoneme(a)
+  ChangePhoneme(l)
+endphoneme
+
+
+// Consonants
+//===========
+// p, b, t, d, k, g are also the names of the Bardi sounds, so those keep their Bardi
+// definition and only change where the position in the word calls for the other one.
+// prevPh(_^_) is the switch to this phoneme table, which comes before the first sound.
+
+// p, b -> b
+phoneme p
+  vls blb stp
+  IF NOT thisPh(isWordStart) AND NOT prevPh(_^_) AND NOT thisPh(isWordEnd) THEN
+    ChangePhoneme(b)
+  ENDIF
+  CALL bcj/p
+endphoneme
+
+phoneme b
+  vcd blb stp
+  lengthmod 5
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(p)
+  ENDIF
+  IF thisPh(isWordEnd) AND NOT nextPh(isVowel) THEN
+    ChangePhoneme(p)
+  ENDIF
+  CALL bcj/b
+endphoneme
+
+// t, d -> d  (retroflex at the start of a word, as in Bardi words)
+phoneme t
+  vls alv stp
+  IF NOT thisPh(isWordStart) AND NOT prevPh(_^_) AND NOT thisPh(isWordEnd) THEN
+    ChangePhoneme(d)
+  ENDIF
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(t.)
+  ENDIF
+  CALL bcj/t
+endphoneme
+
+phoneme d
+  vcd alv stp
+  lengthmod 5
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(t.)
+  ENDIF
+  IF thisPh(isWordEnd) AND NOT nextPh(isVowel) THEN
+    ChangePhoneme(t)
+  ENDIF
+  CALL bcj/d
+endphoneme
+
+// k, g -> g
+phoneme k
+  vls vel stp
+  IF NOT thisPh(isWordStart) AND NOT prevPh(_^_) AND NOT thisPh(isWordEnd) THEN
+    ChangePhoneme(g)
+  ENDIF
+  CALL bcj/k
+endphoneme
+
+phoneme g
+  vcd vel stp
+  lengthmod 5
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(k)
+  ENDIF
+  IF thisPh(isWordEnd) AND NOT nextPh(isVowel) THEN
+    ChangePhoneme(k)
+  ENDIF
+  CALL bcj/g
+endphoneme
+
+// f, v -> b
+phoneme f
+  vcd blb stp
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(p)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(p)
+  ENDIF
+  ChangePhoneme(b)
+endphoneme
+
+phoneme v
+  vcd blb stp
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(p)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(p)
+  ENDIF
+  ChangePhoneme(b)
+endphoneme
+
+// th -> d; the others are English variants of t and d
+phoneme T
+  vcd alv stp
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(t.)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(t)
+  ENDIF
+  ChangePhoneme(d)
+endphoneme
+
+phoneme D
+  vcd alv stp
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(t.)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(t)
+  ENDIF
+  ChangePhoneme(d)
+endphoneme
+
+phoneme t2
+  vcd alv stp
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(t.)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(t)
+  ENDIF
+  ChangePhoneme(d)
+endphoneme
+
+phoneme t#
+  vcd alv stp
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(t.)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(t)
+  ENDIF
+  ChangePhoneme(d)
+endphoneme
+
+phoneme d#
+  vcd alv stp
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(t.)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(t)
+  ENDIF
+  ChangePhoneme(d)
+endphoneme
+
+phoneme *
+  vcd alv stp
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(t.)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(t)
+  ENDIF
+  ChangePhoneme(d)
+endphoneme
+
+// s, z, sh, ch, j -> j
+phoneme s
+  vcd pal afr sib
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(c)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(c)
+  ENDIF
+  ChangePhoneme(J)
+endphoneme
+
+phoneme z
+  vcd pal afr sib
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(c)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(c)
+  ENDIF
+  ChangePhoneme(J)
+endphoneme
+
+phoneme S
+  vcd pal afr sib
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(c)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(c)
+  ENDIF
+  ChangePhoneme(J)
+endphoneme
+
+phoneme Z
+  vcd pal afr sib
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(c)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(c)
+  ENDIF
+  ChangePhoneme(J)
+endphoneme
+
+phoneme tS
+  vcd pal afr sib
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(c)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(c)
+  ENDIF
+  ChangePhoneme(J)
+endphoneme
+
+phoneme dZ
+  vcd pal afr sib
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(c)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(c)
+  ENDIF
+  ChangePhoneme(J)
+endphoneme
+
+phoneme z#
+  vcd pal afr sib
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(c)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(c)
+  ENDIF
+  ChangePhoneme(J)
+endphoneme
+
+// the ending -s, -es
+phoneme z/2
+  vcd pal afr sib
+  IF prevPh(isSibilant) THEN
+    InsertPhoneme(i)
+  ENDIF
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(c)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(c)
+  ENDIF
+  ChangePhoneme(J)
+endphoneme
+
+// loch
+phoneme x
+  vcd vel stp
+  IF thisPh(isWordStart) OR prevPh(_^_) THEN
+    ChangePhoneme(k)
+  ENDIF
+  IF thisPh(isWordEnd) THEN
+    ChangePhoneme(k)
+  ENDIF
+  ChangePhoneme(g)
+endphoneme
+
+// h is lost
+phoneme h
+  vls glt apr
+  ChangePhoneme(NULL)
+endphoneme
+
+phoneme ?
+  vls glt apr
+  ChangePhoneme(NULL)
+endphoneme
+
+// r is the Bardi glide, and only spoken before a vowel
+phoneme r
+  liquid rfx
+  IF NOT nextPh(isVowel) THEN
+    ChangePhoneme(NULL)
+  ENDIF
+  ChangePhoneme(r.)
+endphoneme
+
+phoneme r/
+  liquid rfx
+  IF NOT nextPh(isVowel) THEN
+    ChangePhoneme(NULL)
+  ENDIF
+  ChangePhoneme(r.)
+endphoneme
+
+phoneme r-
+  liquid rfx
+  IF NOT nextPh(isVowel) THEN
+    ChangePhoneme(NULL)
+  ENDIF
+  ChangePhoneme(r.)
+endphoneme
+
+phoneme w#   // which
+  liquid
+  ChangePhoneme(w)
+endphoneme
+
+// m, n, l as a syllable
+phoneme m-
+  vwl starttype #a endtype #a
+  unstressed
+  InsertPhoneme(a)
+  ChangePhoneme(m)
+endphoneme
+
+phoneme n-
+  vwl starttype #a endtype #a
+  unstressed
+  InsertPhoneme(a)
+  ChangePhoneme(n)
+endphoneme
+
+phoneme l-
+  vwl starttype #a endtype #a
+  unstressed
+  InsertPhoneme(a)
+  ChangePhoneme(l)
+endphoneme
