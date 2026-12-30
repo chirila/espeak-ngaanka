@@ -167,19 +167,21 @@ phoneme n.
     FMT(klatt/nr)
   ENDIF
 
+  // n/nra etc have F2 and F3 so close (1750, 2160 Hz) that they merge into one strong peak;
+  // the _bcj versions have them at 1450 and 2290, as in recordings
   NextVowelStarts
-    VowelStart(n/nr@)
-    VowelStart(n/nra)
-    VowelStart(n/nre)
-    VowelStart(n/nri)
-    VowelStart(n/nro)
-    VowelStart(n/nru)
+    VowelStart(n/nr@_bcj)
+    VowelStart(n/nra_bcj)
+    VowelStart(n/nre_bcj)
+    VowelStart(n/nri_bcj)
+    VowelStart(n/nro_bcj)
+    VowelStart(n/nru_bcj)
   EndSwitch
 
   IF prevPh(isNotVowel) AND nextPhW(isLiquid) THEN
     FMT(n/nj)
   ELIF prevPh(isPause) OR prevPh(n.) THEN
-    FMT(n/_nr)
+    FMT(n/_nr_bcj)
   ELIF nextPh(isNotVowel) THEN
     FMT(n/nr_)
   ENDIF
@@ -196,30 +198,32 @@ phoneme n^ // Spanish **ñ**
     FMT(klatt/n^)
   ENDIF
 
+  // the nasal part of n^/n^a etc has the same F1 and F2 as [j], so it sounds like [j];
+  // the _bcj versions have a stronger low hum and a weak, lower F2
   NextVowelStarts
-    VowelStart(n^/n^@)
-    VowelStart(n^/n^a)
-    VowelStart(n^/n^e)
-    VowelStart(n^/n^i)
-    VowelStart(n^/n^o)
-    VowelStart(n^/n^u)
+    VowelStart(n^/n^@_bcj)
+    VowelStart(n^/n^a_bcj)
+    VowelStart(n^/n^e_bcj)
+    VowelStart(n^/n^i_bcj)
+    VowelStart(n^/n^o_bcj)
+    VowelStart(n^/n^u_bcj)
   EndSwitch
 
   IF prevPh(isPause) THEN
-    FMT(n^/_n^)
+    FMT(n^/_n^_bcj)
   ELIF nextPh(isNotVowel) THEN
     IF nextPhW(n^) THEN
       length 75
     ELIF prevPhW(n^) THEN
       length 100
     ENDIF
-    FMT(n^/n^_)
+    FMT(n^/n^__bcj)
   ENDIF
 endphoneme
 
-phoneme N    // as base1/N, except at the start of a word
+phoneme N    // base1/N has F2 at 2550 Hz, which sounds like [n^]; the _bcj files have it at 1000-1250 Hz
   vcd vel nas nopause
-  Vowelout f1=3 f2=2300 300 400  f3=-200 80  len=40 rms=20 brk
+  Vowelout f1=2 f2=1600 -200 200  f3=-200 80  len=40 rms=20 brk
   lengthmod 8
 
   IF KlattSynth THEN
@@ -230,40 +234,26 @@ phoneme N    // as base1/N, except at the start of a word
     FMT(klatt/nn)
   ENDIF
 
-  IF thisPh(isWordStart) THEN
-    // nn/nna etc have F2 at 2550 Hz and a long glide down to the vowel, which sounds like [n^]
-    NextVowelStarts
-      VowelStart(nn/nn@_bcj)
-      VowelStart(nn/nna_bcj)
-      VowelStart(nn/nne_bcj)
-      VowelStart(nn/nni_bcj)
-      VowelStart(nn/nno_bcj)
-      VowelStart(nn/nnu_bcj)
-    EndSwitch
-    IF prevPh(isPause) THEN
-      FMT(nn/_nn_bcj)
-    ENDIF
-  ELSE
-    NextVowelStarts
-      VowelStart(nn/nn@)
-      VowelStart(nn/nna)
-      VowelStart(nn/nne)
-      VowelStart(nn/nni)
-      VowelStart(nn/nno)
-      VowelStart(nn/nnu)
-    EndSwitch
-  ENDIF
+  NextVowelStarts
+    VowelStart(nn/nn@_bcj)
+    VowelStart(nn/nna_bcj)
+    VowelStart(nn/nne_bcj)
+    VowelStart(nn/nni_bcj)
+    VowelStart(nn/nno_bcj)
+    VowelStart(nn/nnu_bcj)
+  EndSwitch
 
-  IF prevPh(#i) THEN
-    VowelEnding(nn/inn, -40)
+  IF nextPh(isPause2) AND prevPh(isVowel) THEN   // at the end of a phrase
+    length 160
+    FMT(nn/nn_bcj_)
   ENDIF
 
   IF prevPh(isNotVowel) AND nextPhW(isLiquid) THEN
     FMT(nn/nnj)
   ELIF prevPh(isPause) THEN
-    FMT(nn/_nn)
+    FMT(nn/_nn_bcj)
   ELIF nextPh(isNotVowel) THEN
-    FMT(nn/nn_)
+    FMT(nn/nn_bcj_)
   ENDIF
 endphoneme
 
