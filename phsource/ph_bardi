@@ -109,6 +109,37 @@ endphoneme
 
 // Consonants
 
+// Nasals and l: nopause = no short pause before them at the start of a word when the previous word ends in a vowel
+phoneme m
+  import_phoneme base1/m
+  nopause
+endphoneme
+
+phoneme n
+  import_phoneme base1/n
+  nopause
+endphoneme
+
+phoneme n.
+  import_phoneme base1/n.
+  nopause
+endphoneme
+
+phoneme n^
+  import_phoneme base1/n^
+  nopause
+endphoneme
+
+phoneme N
+  import_phoneme base1/N
+  nopause
+endphoneme
+
+phoneme l
+  import_phoneme base1/l
+  nopause
+endphoneme
+
 phoneme p
   vls blb stp
   voicingswitch b
