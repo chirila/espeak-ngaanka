@@ -106,6 +106,44 @@ endphoneme
 
 // Consonants
 
+phoneme p
+  vls blb stp
+  voicingswitch b
+  lengthmod 2
+
+  // phrase-medially, a word-final stop is voiced before a vowel
+  IF thisPh(isWordEnd) AND nextPh(isVowel) THEN
+    ChangePhoneme(b)
+  ENDIF
+
+  // unaspirated
+  Vowelin  f1=0  f2=1000 -50 -100  f3=-200 80
+  Vowelout f1=0  f2=1000 -500 -350  f3=-300 80 rms=30
+  IF nextPh(isPause2) THEN
+    WAV(ustop/p_unasp_, 80)
+  ENDIF
+  WAV(ustop/p_unasp_, 140)
+endphoneme
+
+phoneme t   // alveolar, to match [d]
+  vls alv stp
+  voicingswitch d
+  lengthmod 2
+
+  // phrase-medially, a word-final stop is voiced before a vowel
+  IF thisPh(isWordEnd) AND nextPh(isVowel) THEN
+    ChangePhoneme(d)
+  ENDIF
+
+  // unaspirated
+  Vowelin  f1=0  f2=1700 -300 300  f3=-100 80
+  Vowelout f1=0  f2=1700 -300 250  f3=-100 80  rms=20
+  IF nextPh(isPause2) THEN
+    WAV(ustop/t_short_)
+  ENDIF
+  WAV(ustop/t_unasp, 60)
+endphoneme
+
 phoneme k
   vls vel stp
   voicingswitch g
@@ -113,7 +151,16 @@ phoneme k
   Vowelin f1=0  f2=2300 200 300  f3=-200 80
   Vowelout f1=0 f2=2300 300 400  f3=-200 80  rms=20
 
-  WAV(ustop/k)
+  // phrase-medially, a word-final stop is voiced before a vowel
+  IF thisPh(isWordEnd) AND nextPh(isVowel) THEN
+    ChangePhoneme(g)
+  ENDIF
+
+  // unaspirated
+  IF nextPh(isPause2) THEN
+    WAV(ustop/k_unasp_, 50)
+  ENDIF
+  WAV(ustop/k_unasp2, 60)
 endphoneme
 
 phoneme c
@@ -122,6 +169,12 @@ phoneme c
   lengthmod 2
   Vowelin f1=0  f2=2700 400 600  f3=300 80 rate len=70
   Vowelout f1=1  f2=2700 400 600  f3=200 70 len=50 colr=1
+
+  // phrase-medially, a word-final stop is voiced before a vowel
+  IF thisPh(isWordEnd) AND nextPh(isVowel) THEN
+    ChangePhoneme(J)
+  ENDIF
+
   WAV(ustop/c, 150)
   // WAV(ustop/tsh_unasp)
 endphoneme
@@ -137,6 +190,12 @@ phoneme t.
   voicingswitch d.
   Vowelin f1=0  f2=1800 -300 300  f3=-400 80
   Vowelout f1=0 f2=1800 -300 250  f3=-400 80  rms=20 colr=2
+
+  // phrase-medially, a word-final stop is voiced before a vowel
+  IF thisPh(isWordEnd) AND nextPh(isVowel) THEN
+    ChangePhoneme(d.)
+  ENDIF
+
   WAV(ustop/t_short)
 endphoneme
 
