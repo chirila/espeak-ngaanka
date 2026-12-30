@@ -122,8 +122,37 @@ phoneme m
 endphoneme
 
 phoneme n
-  import_phoneme base1/n
-  nopause
+  vcd alv nas nopause
+  Vowelout f1=2 f2=1500 -300 250  f3=-100 80  rms=20 brk
+  lengthmod 4
+
+  IF KlattSynth THEN
+    Vowelin f1=0 f2=1500 -200 200 f3=0 80
+    FMT(klatt/n)
+  ENDIF
+
+  NextVowelStarts
+    VowelStart(n/n@)
+    VowelStart(n/na)
+    VowelStart(n/ne)
+    VowelStart(n/ni)
+    VowelStart(n/no)
+    VowelStart(n/nu)
+  EndSwitch
+
+  IF nextPh(isPause2) AND prevPh(isVowel) THEN   // at the end of a phrase
+    // longer than n/n_, with more low-frequency hum and F2 at 1560 Hz instead of 1800
+    length 140
+    FMT(n/n_bcj_, 85)
+  ENDIF
+
+  IF prevPh(isNotVowel) AND nextPhW(isLiquid) THEN
+    FMT(n/nj)
+  ELIF prevPh(isPause) OR prevPh(n) THEN
+    FMT(n/_n)
+  ELIF nextPh(isNotVowel) THEN
+    FMT(n/n_)
+  ENDIF
 endphoneme
 
 phoneme n.
@@ -225,8 +254,8 @@ phoneme l.
   liquid rfx
   ipa ɭ
   lengthmod 7
-  Vowelout f1=0 f2=1800 -300 300  f3=-300 80 rms=20 colr=3
-  FMT(l^/l_rfx)
+  Vowelout f1=0 f2=1800 -300 300  f3=-50 80 rms=20 colr=3
+  FMT(l^/l_rfx_bcj)    // copy of l^/l_rfx with F3 raised from 1900 to 2280 Hz, or it sounds like [r.]
 endphoneme
 
 phoneme p
@@ -328,7 +357,7 @@ phoneme d.
   lengthmod 5
   voicingswitch t.
   ipa ɖ
-  Vowelin f1=1  f2=1800 -300 300  f3=-300 80
+  Vowelin f1=1  f2=1700 -300 300  f3=0 80     // F3 is not lowered after the release, or it sounds like [g]
   Vowelout f1=1 f2=1800 -300 300  f3=-400 80 colr=3
 
   IF PreVoicing THEN
