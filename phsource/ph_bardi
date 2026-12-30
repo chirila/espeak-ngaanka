@@ -81,20 +81,20 @@ endphoneme
 
 phoneme a:
   vwl starttype #a endtype #a
-  length 310
+  length 400
   lng
-  FMT(vwl_lv/aa, 90)
+  FMT(vwl_lv/aa, 60)
 endphoneme
 
 phoneme i:
   vwl  starttype #i  endtype #i
-  length 270
+  length 380
   FMT(vowel/i)
 endphoneme
 
 phoneme u:
   vwl  starttype #u  endtype #u
-  length 280
+  length 380
   FMT(vowel/u_6)
 endphoneme
 
@@ -146,7 +146,7 @@ phoneme d.
   lengthmod 5
   voicingswitch t.
   ipa ɖ
-  Vowelin f1=1  f2=1800 -300 300  f3=-400 80
+  Vowelin f1=1  f2=1800 -300 300  f3=-200 80
   Vowelout f1=1 f2=1800 -300 300  f3=-400 80 colr=2
 
   IF PreVoicing THEN
