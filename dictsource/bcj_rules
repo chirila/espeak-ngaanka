@@ -70,3 +70,44 @@
 .group y
         y   j
 
+
+// English loanwords
+//==================
+// Bardi does not use these letters, so a word which contains one of them is looked up in
+// the English dictionary. It is then spoken with Bardi sounds: see phsource/ph_bardi_en.
+
+.group c
+        c   _^_EN
+
+.group e
+        e   _^_EN
+
+.group f
+        f   _^_EN
+
+.group h
+        h   _^_EN
+
+.group p
+        p   _^_EN
+
+.group q
+        q   _^_EN
+
+.group s
+        s   _^_EN
+
+.group t
+        t   _^_EN
+
+.group u
+        u   _^_EN
+
+.group v
+        v   _^_EN
+
+.group x
+        x   _^_EN
+
+.group z
+        z   _^_EN
