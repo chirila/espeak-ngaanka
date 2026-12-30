@@ -899,6 +899,11 @@ static int TranslateChar(Translator *tr, char *ptr, int prev_in, unsigned int c,
 			}
 		}
 		break;
+	case L3('b', 'c', 'j'): // Bardi
+		// a hyphen between two letters joins the parts of a word (i-ng-arr-ala), so ignore it
+		if ((c == '-') && IsAlpha(prev_in) && IsAlpha(next_in))
+			return 8;
+		break;
 	}
 	// handle .replace rule in xx_rules file
 	return SubstituteChar(tr, c, next_in, ptr, insert, wordflags);
