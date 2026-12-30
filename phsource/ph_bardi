@@ -254,6 +254,17 @@ phoneme d.
 endphoneme
 
 
+phoneme r.   // single r: a smooth glide, slightly retroflex (F3 falls to about 2100 Hz)
+  liquid rfx nopause
+  lengthmod 7
+  ipa ɻ
+  length 60
+  Vowelin  f1=0  f2=1400 -300 300  f3=-300 80 len=40
+  Vowelout f1=0  f2=1400 -300 300  f3=-300 80 len=40
+  FMT(vwl_en_us/3_us2)
+endphoneme
+
+
 phoneme R    // rr: a short trill (two contacts); the shorter version is used before a vowel
   liquid trl
   lengthmod 3
