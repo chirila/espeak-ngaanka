@@ -3,3 +3,12 @@ language bcj
 
 maintainer Claire Bowern <claire.bowern@yale.edu>
 status testing
+
+phonemes bcj
+
+stressRule 0 // Stress on first syllable
+stressLength 160 180 200 200 0 0 240 240
+stressAmp 16 18 20 20 0 0 22 22
+
+intonation 2
+tunes s1 c1 q1 e1
