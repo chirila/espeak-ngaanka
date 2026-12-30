@@ -23,6 +23,7 @@
     - [X-SAMPA Transcription Scheme](phonemes/xsampa.md)
     - [Conlang X-SAMPA Transcription Scheme](phonemes/cxs.md)
   - Pronunciation Guides
+    - [Bardi](languages/aus/bcj.md)
     - [English](languages/gmw/en.md)
 - Other Miscellanous Information
   - Notes on the [Cherokee](languages/iro/chr.md) implementation.  
