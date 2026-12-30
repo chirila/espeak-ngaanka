@@ -13,12 +13,12 @@
        b    b
     _) b    p
        b (_ p 
-    A) b (A B
+//  A) b (A B    // optional weakening of b between vowels, off for now
 
 .group d
         d   d
     _)  d   t.
-        d (_    t.
+        d (_    t
 
 .group g
         g   g
@@ -61,6 +61,7 @@
         rn  n.
         rl  l.
         rd  d.
+        rd (_   t.
     2@) rr  *
         rr (_ R2
     

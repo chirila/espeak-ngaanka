@@ -25,7 +25,7 @@ phoneme a
     InsertPhoneme(_|)
   ENDIF
   ChangeIfUnstressed(a/)
-  FMT(vowel/a)
+  FMT(vowel/a#)
 endphoneme
 
 
@@ -35,7 +35,7 @@ phoneme i
   IF prevPh(i) THEN
     InsertPhoneme(_|)
   ENDIF
-  FMT(vowel/i_6)
+  FMT(vowel/ii_2)
 endphoneme
 
 
@@ -45,7 +45,7 @@ phoneme O
   IF prevPh(#o) THEN
     InsertPhoneme(_|)
   ENDIF
-  FMT(vowel/oo)
+  FMT(vowel/oo_4)
 endphoneme
 
 
@@ -64,7 +64,7 @@ phoneme u
   IF prevPh(u) THEN
     InsertPhoneme(_|)
   ENDIF
-  FMT(vowel/u)
+  FMT(vowel/o-_2)
 endphoneme
 
 phoneme aI
@@ -81,21 +81,21 @@ endphoneme
 
 phoneme a:
   vwl starttype #a endtype #a
-  length 400
+  length 330
   lng
-  FMT(vwl_lv/aa, 60)
+  FMT(vowel/a_4, 90)
 endphoneme
 
 phoneme i:
   vwl  starttype #i  endtype #i
   length 380
-  FMT(vowel/i)
+  FMT(vowel/ii_3)
 endphoneme
 
 phoneme u:
   vwl  starttype #u  endtype #u
   length 380
-  FMT(vowel/u_6)
+  FMT(vowel/uu)
 endphoneme
 
 
@@ -146,7 +146,7 @@ phoneme d.
   lengthmod 5
   voicingswitch t.
   ipa ɖ
-  Vowelin f1=1  f2=1800 -300 300  f3=-200 80
+  Vowelin f1=1  f2=1800 -300 300  f3=-300 80
   Vowelout f1=1 f2=1800 -300 300  f3=-400 80 colr=2
 
   IF PreVoicing THEN
