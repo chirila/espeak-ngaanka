@@ -10,4 +10,7 @@ stressRule 0 // Stress on first syllable
 stressLength 160 180 200 200 0 0 240 240
 stressAmp 16 18 20 20 0 0 22 22
 
-intonation 2
+focusInitial 1 // the first stressed word is the focus
+tunes bcj_s bcj_c bcj_q bcj_e
+
+speed 90 // 10% slower than the default rate
