@@ -14,12 +14,6 @@
 
 // Vowels: English vowels -> the Bardi vowels a, aa, i, ii, oo, oo (long), o, and ay
 //==================================================================================
-phoneme a/   // unstressed [a], as in base2
-  vwl starttype #@ endtype #@
-  length 190
-  FMT(vowel/a#)
-endphoneme
-
 // about, sister, the
 phoneme @
   vwl starttype #a endtype #a

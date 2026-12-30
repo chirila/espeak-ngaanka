@@ -18,6 +18,15 @@ phoneme @
   FMT(vowel/@_low)
 endphoneme
 
+phoneme a/   // unstressed [a], as in base2 but longer at the end of a phrase
+  vwl starttype #@ endtype #@
+  length 190
+  IF nextPh(isPause2) THEN   // longer at the end of a phrase
+    length 260
+  ENDIF
+  FMT(vowel/a#)
+endphoneme
+
 phoneme a
   vwl starttype #a endtype #a
   length 180
@@ -25,6 +34,9 @@ phoneme a
     InsertPhoneme(_|)
   ENDIF
   ChangeIfUnstressed(a/)
+  IF nextPh(isPause2) THEN   // longer at the end of a phrase
+    length 260
+  ENDIF
   FMT(vowel/a#)
 endphoneme
 
@@ -34,6 +46,9 @@ phoneme i
   length 180
   IF prevPh(i) THEN
     InsertPhoneme(_|)
+  ENDIF
+  IF nextPh(isPause2) THEN   // longer at the end of a phrase
+    length 260
   ENDIF
   FMT(vowel/ii_2)
 endphoneme
@@ -45,6 +60,9 @@ phoneme O
   IF prevPh(#o) THEN
     InsertPhoneme(_|)
   ENDIF
+  IF nextPh(isPause2) THEN   // longer at the end of a phrase
+    length 260
+  ENDIF
   FMT(vowel/oo_4)
 endphoneme
 
@@ -54,6 +72,9 @@ phoneme o
   length 180
   IF prevPh(#o) THEN
     InsertPhoneme(_|)
+  ENDIF
+  IF nextPh(isPause2) THEN   // longer at the end of a phrase
+    length 260
   ENDIF
   FMT(vowel/o)
 endphoneme
@@ -66,6 +87,9 @@ phoneme u
   ENDIF
   IF prevPh(u) THEN
     InsertPhoneme(_|)
+  ENDIF
+  IF nextPh(isPause2) THEN   // longer at the end of a phrase
+    length 260
   ENDIF
   FMT(vowel/o-_2)
 endphoneme
