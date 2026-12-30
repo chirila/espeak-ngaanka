@@ -220,6 +220,20 @@ phoneme d.
 endphoneme
 
 
+phoneme R    // rr: a single short tap before a vowel, otherwise a short trill (two contacts)
+  liquid trl
+  lengthmod 3
+  ipa r
+  Vowelin  f1=2  f2=1600 -300 300  f3=-200 80 len=20
+  Vowelout f1=2  f2=1600 -300 300  f3=-200 80 len=20 brk
+
+  IF nextPh(isVowel) THEN
+    FMT(d/tap1)
+  ENDIF
+  FMT(r3/r_trill) addWav(r3/r_trill3.wav, 60)
+endphoneme
+
+
 phoneme R2   // this is [R] from Slovak/Czech for word final trills
   liquid trl
   lengthmod 6
