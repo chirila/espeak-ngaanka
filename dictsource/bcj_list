@@ -36,6 +36,10 @@ _3  iRJar
 
 gala    g@l@
 
+// words with a short pause before them (not at the start or end of a sentence, or as its second word)
+
+ginyinggon  $pause
+
 // words with long u:
 
 gooloo	k'u:lu
