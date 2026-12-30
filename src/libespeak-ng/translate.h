@@ -283,7 +283,10 @@ typedef struct {
 #define AL_NOT_CODE     0x08 // don't speak the character code
 #define AL_NO_SYMBOL    0x10 // don't repeat "symbol" or "character"
 
-#define N_LOPTS       18
+// 1=the first stressed word of the clause is the focus (nucleus), not the last. LANG=bcj
+#define LOPT_FOCUS_INITIAL 18
+
+#define N_LOPTS       19
 #define LOPT_DIERESES  0
 // 1=remove [:] from unstressed syllables, 2= remove from unstressed or non-penultimate syllables
 // bit 4=0, if stress < 4,  bit 4=1, if not the highest stress in the word

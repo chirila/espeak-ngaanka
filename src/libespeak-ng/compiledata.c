@@ -195,6 +195,7 @@ enum {
 	kTUNE_NUCLEUS0,
 	kTUNE_NUCLEUS1,
 	kTUNE_SPLIT,
+	kTUNE_TAILFINAL,
 };
 
 static const unsigned char utf8_bom[] = { 0xef, 0xbb, 0xbf, 0 };
@@ -211,6 +212,7 @@ static const keywtab_t k_intonation[] = {
 	{ "nucleus0",   0, kTUNE_NUCLEUS0 },
 	{ "nucleus",    0, kTUNE_NUCLEUS1 },
 	{ "split",      0, kTUNE_SPLIT },
+	{ "tailfinal",  0, kTUNE_TAILFINAL },
 
 	{ NULL, 0, -1 }
 };
@@ -2489,7 +2491,8 @@ static const TUNE default_tune = {
 	PITCHfall, 64, 8,
 	PITCHfall, 70, 18, 24, 12,
 	PITCHfall, 70, 18, 24, 12, 0,
-	{ 0, 0, 0, 0, 0, 0, 0, 0 }, 0
+	0, 0,
+	{ 0, 0, 0, 0, 0, 0 }, 0
 };
 
 #define N_TUNE_NAMES  100
@@ -2735,6 +2738,16 @@ espeak_ng_CompileIntonationPath(const char *source_path,
 				new_tune.split_tail_start = new_tune.tail_start;
 				new_tune.split_tail_end = new_tune.tail_end;
 			}
+			break;
+		case kTUNE_TAILFINAL:
+			NextItem(ctx, tSTRING);
+			if (strcmp(ctx->item_string, "word") == 0)
+				new_tune.tail_final_unit = 1;
+			else if (strcmp(ctx->item_string, "syllable") == 0)
+				new_tune.tail_final_unit = 2;
+			else
+				error(ctx, "Expected 'word' or 'syllable': '%s'", ctx->item_string);
+			new_tune.tail_final = NextItem(ctx, tNUMBER);
 			break;
 		case kTUNE_SPLIT:
 			NextItem(ctx, tSTRING);

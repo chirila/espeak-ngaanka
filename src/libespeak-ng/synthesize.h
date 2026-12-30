@@ -380,7 +380,10 @@ typedef struct {
 	unsigned char split_tail_end;
 	unsigned char split_tune;
 
-	unsigned char spare[8];
+	unsigned char tail_final_unit; // the end of the tail has its own pitch movement: 0=no, 1=last word, 2=last syllable
+	unsigned char tail_final; // pitch at the end of that movement
+
+	unsigned char spare[6];
 	int spare2; // the struct length should be a multiple of 4 bytes
 } TUNE;
 

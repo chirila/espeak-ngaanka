@@ -13,6 +13,7 @@
   - [nucleus0](#nucleus0)
   - [onset](#onset)
   - [headlast](#headlast)
+  - [tailfinal](#tailfinal)
 
 ----------
 
@@ -138,3 +139,12 @@ syllables after the first.
 
 This specifies the pitch for the last stressed syllable of the head (i.e. the
 stressed syllable before the nucleus).
+
+### tailfinal
+
+	tailfinal word <pitch>
+	tailfinal syllable <pitch>
+
+Only used with `focusInitial` in the voice file, where the tail is everything after
+the first stressed word. The tail changes gradually from `tail start` to `tail end`,
+then the last word or the last syllable moves to this pitch.

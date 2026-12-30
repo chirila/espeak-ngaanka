@@ -298,6 +298,7 @@ static int last_primary;
 static int tone_posn;
 static int tone_posn2;
 static int no_tonic;
+static int focus_initial; // the nucleus is the first stressed syllable, not the last
 
 static void count_pitch_vowels(SYLLABLE *syllable_tab, int start, int end, int clause_end)
 {
@@ -339,7 +340,18 @@ static void count_pitch_vowels(SYLLABLE *syllable_tab, int start, int end, int c
 
 	if (no_tonic)
 		tone_posn = tone_posn2 = end; // next position after the end of the truncated clause
-	else if (last_primary >= 0) {
+	else if (focus_initial) {
+		// the first syllable with the highest stress is the nucleus, everything after it is the tail
+		for (ix = start; ix < end; ix++) {
+			stress = syllable_tab[ix].stress;
+			if ((stress >= PRIMARY) || (stress == max_stress))
+				break;
+		}
+		tone_posn = tone_posn2 = ix;
+		number_pre = ix - start;
+		number_tail = end - ix - 1;
+		syllable_tab[ix].stress = PRIMARY_LAST;
+	} else if (last_primary >= 0) {
 		if (end == clause_end)
 			syllable_tab[last_primary].stress = PRIMARY_LAST;
 	} else {
@@ -658,6 +670,54 @@ static void SetPitchGradient(SYLLABLE *syllable_tab, int start_ix, int end_ix, i
 	}
 }
 
+static void SetTailSection(SYLLABLE *syllable_tab, int start_ix, int end_ix, int start_pitch, int end_pitch, int stressed_drop)
+{
+	// Spread the pitch change evenly, so that the last syllable always reaches end_pitch.
+	// Stressed syllables start higher, by stressed_drop.
+
+	int n = end_ix - start_ix;
+
+	for (int ix = 0; ix < n; ix++) {
+		SYLLABLE *syl = &syllable_tab[start_ix + ix];
+		int pitch1 = start_pitch + ((end_pitch - start_pitch) * ix) / n;
+		int pitch2 = start_pitch + ((end_pitch - start_pitch) * (ix + 1)) / n;
+
+		if (syl->stress >= PRIMARY) {
+			syl->stress = PRIMARY_STRESSED;
+			if (pitch1 >= pitch2)
+				pitch1 += stressed_drop;
+		}
+		if (pitch1 >= pitch2)
+			set_pitch(syl, pitch2, pitch1 - pitch2);
+		else
+			set_pitch(syl, pitch1, pitch1 - pitch2); // rising
+	}
+}
+
+static void SetTailInitialFocus(SYLLABLE *syllable_tab, int start_ix, int end_ix, const TUNE *tune)
+{
+	// The tail when the nucleus is at the start of the clause. It can contain any number of stressed words.
+	// It is a gradual change from tail_start to tail_end, then optionally ("tailfinal" in the tune)
+	// a separate movement on the last word or syllable.
+
+	int final_ix = end_ix;
+	int final_start = tune->tail_end;
+
+	if (start_ix >= end_ix)
+		return;
+
+	if (tune->tail_final_unit == 1)
+		final_ix = (last_primary >= start_ix) ? last_primary : start_ix; // the last word starts at its stressed syllable
+	else if (tune->tail_final_unit == 2)
+		final_ix = end_ix - 1;
+
+	if (final_ix == start_ix)
+		final_start = (tune->tail_start + tune->tail_end) / 2; // no room for the gradual part
+
+	SetTailSection(syllable_tab, start_ix, final_ix, tune->tail_start, tune->tail_end, tune->stressed_drop);
+	SetTailSection(syllable_tab, final_ix, end_ix, final_start, tune->tail_final, tune->stressed_drop);
+}
+
 // Calculate pitch values for the vowels in this tone group
 static int calc_pitches2(SYLLABLE *syllable_tab, int start, int end,  int tune_number)
 {
@@ -700,7 +760,10 @@ static int calc_pitches2(SYLLABLE *syllable_tab, int start, int end,  int tune_n
 
 	// tail, after the tonic syllable
 
-	SetPitchGradient(syllable_tab, ix, end, tune->tail_start, tune->tail_end);
+	if (focus_initial)
+		SetTailInitialFocus(syllable_tab, ix, end, tune);
+	else
+		SetPitchGradient(syllable_tab, ix, end, tune->tail_start, tune->tail_end);
 
 	return tone_pitch_env;
 }
@@ -962,6 +1025,9 @@ void CalcPitches(Translator *tr, int clause_type)
 	option = tr->langopts.intonation_group;
 	if (option >= INTONATION_TYPES)
 		option = 1;
+
+	// only for named tunes (option 0), not the built-in "intonation" groups
+	focus_initial = (option == 0) && tr->langopts.param[LOPT_FOCUS_INITIAL];
 
 	if (option == 0) {
 		group_tone = tr->langopts.tunes[clause_type];

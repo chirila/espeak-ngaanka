@@ -35,6 +35,7 @@
   - [stressAdd](#stressadd)
   - [stressAmp](#stressamp)
   - [intonation](#intonation)
+  - [focusInitial](#focusinitial)
   - [dictmin](#dictmin)
 
 ----------
@@ -492,6 +493,18 @@ these defaults may be different for particular languages.
 * 2 -- Less intonation.  
 * 3 -- Less intonation, and comma does not raise the pitch.  
 * 4 -- Pitch rises (rather than falls) at the end of sentence.
+
+### focusInitial
+
+	focusInitial 1
+
+Places the nucleus of the intonation contour on the first stressed word of the
+clause instead of the last. Everything after it is the tail, and its pitch
+changes evenly from the tune's `tail start` to `tail end`. Stressed syllables in
+the tail start higher, by the height given in the tune's `headenv`.
+
+This only applies when the voice file also has a `tunes` line, not with
+`intonation`.
 
 ### dictmin
 

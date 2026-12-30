@@ -388,3 +388,55 @@ headextend 4 76 48 18 4
 nucleus  fall 84 16 32 18
 nucleus0 fall 76 8
 endtune
+
+
+// Bardi. For use with "focusInitial 1" in the voice file: the nucleus is the first
+// stressed word (H*), and the tail is the whole of the rest of the clause.
+// The tail falls gradually, then "tailfinal" gives the movement on the last word or syllable.
+// Compare the contours in Babinski & Bowern, "Automatic Categorization of Prosodic Contours
+// in Bardi", Figure 6.
+// The height in "headenv" is the pitch rise on stressed syllables in the tail.
+// "head" is only used for incomplete clauses (abbreviations).
+
+// full stop: gradual fall, then a sharper fall on the last word
+tune bcj_s
+prehead   66 70
+headenv   fall 6
+head       4 80 50 -8 -5
+headextend 0 63 38 13 0
+nucleus0 fall 82 28
+nucleus  rise-fall 84 74 70 50
+tailfinal word 24
+endtune
+
+// comma: non-final, slight rise and then a shallow fall (cluster 1)
+tune bcj_c
+prehead   66 70
+headenv   fall 6
+head       4 80 50 -8 -5
+headextend 0 63 38 13 0
+nucleus0 fall 80 56
+nucleus  rise-fall 82 72 70 44
+endtune
+
+// question: the same gradual fall as a statement, then a rise on the last syllable
+tune bcj_q
+prehead   66 70
+headenv   fall 6
+head       4 80 50 -8 -5
+headextend 0 63 38 13 0
+nucleus0 fall-rise 90 54
+nucleus  rise-fall 84 74 70 50
+tailfinal syllable 88
+endtune
+
+// exclamation: NOT based on data. As full stop, with a wider range
+tune bcj_e
+prehead   76 82
+headenv   fall 8
+head       4 80 50 -8 -5
+headextend 0 63 38 13 0
+nucleus0 fall 102 24
+nucleus  rise-fall 104 90 86 58
+tailfinal word 18
+endtune

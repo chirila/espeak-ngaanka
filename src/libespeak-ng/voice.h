@@ -136,6 +136,7 @@ static const MNEM_TAB langopts_tab[] = {
 	{ "bracketsAnnounced",       0x100+LOPT_BRACKET_PAUSE_ANNOUNCED },
 	{ "dict_min",     V_DICTMIN },
 	{ "dictrules",    V_DICTRULES },
+	{ "focusInitial", 0x100+LOPT_FOCUS_INITIAL },
 	{ "intonation",   V_INTONATION },
 	{ "l_dieresis",       0x100+LOPT_DIERESES },
 	{ "l_prefix",         0x100+LOPT_PREFIXES },
