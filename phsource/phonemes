@@ -1839,6 +1839,10 @@ include ph_yue
 phonemetable bcj base2
 include ph_bardi
 
+phonemetable en-bcj en
+include ph_bardi
+include ph_bardi_en
+
 phonemetable be base2
 include ph_belarusian
 
