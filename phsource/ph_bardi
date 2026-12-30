@@ -109,6 +109,12 @@ endphoneme
 
 // Consonants
 
+// Coarticulation: Vowelout is the vowel before the consonant, Vowelin is the vowel after it.
+//   colr colours the whole preceding vowel; the f2/f3 values are the glide at its edge.
+//   colr=1  palatal: F2 raised 6%, F1 lowered 5%     (c, J, n^, l^)
+//   colr=3  retroflex: F2 raised 5%, F3 lowered 8%   (t., d., n., l.)
+//   n^ and l^ also have a longer glide than the stops c and J.
+
 // Nasals and l: nopause = no short pause before them at the start of a word when the previous word ends in a vowel
 phoneme m
   import_phoneme base1/m
@@ -121,13 +127,65 @@ phoneme n
 endphoneme
 
 phoneme n.
-  import_phoneme base1/n.
-  nopause
+  vcd rfx nas nopause
+  ipa ɳ
+  starttype n  endtype n
+  Vowelin f1=2 f2=1700 -300 300  f3=-500 80  rms=20 colr=2
+  Vowelout f1=2 f2=1700 -300 300  f3=-500 80  rms=20 brk colr=3
+  lengthmod 4
+
+  IF KlattSynth THEN
+    FMT(klatt/nr)
+  ENDIF
+
+  NextVowelStarts
+    VowelStart(n/nr@)
+    VowelStart(n/nra)
+    VowelStart(n/nre)
+    VowelStart(n/nri)
+    VowelStart(n/nro)
+    VowelStart(n/nru)
+  EndSwitch
+
+  IF prevPh(isNotVowel) AND nextPhW(isLiquid) THEN
+    FMT(n/nj)
+  ELIF prevPh(isPause) OR prevPh(n.) THEN
+    FMT(n/_nr)
+  ELIF nextPh(isNotVowel) THEN
+    FMT(n/nr_)
+  ENDIF
 endphoneme
 
-phoneme n^
-  import_phoneme base1/n^
-  nopause
+phoneme n^ // Spanish **ñ**
+  vcd pal nas pzd nopause
+  ipa ɲ
+  Vowelout f1=3 f2=2500 300 500  f3=100 80 len=54 rms=20 brk rate colr=1
+  lengthmod 4
+
+  IF KlattSynth THEN
+    VowelStart(klatt/n^@)
+    FMT(klatt/n^)
+  ENDIF
+
+  NextVowelStarts
+    VowelStart(n^/n^@)
+    VowelStart(n^/n^a)
+    VowelStart(n^/n^e)
+    VowelStart(n^/n^i)
+    VowelStart(n^/n^o)
+    VowelStart(n^/n^u)
+  EndSwitch
+
+  IF prevPh(isPause) THEN
+    FMT(n^/_n^)
+  ELIF nextPh(isNotVowel) THEN
+    IF nextPhW(n^) THEN
+      length 75
+    ELIF prevPhW(n^) THEN
+      length 100
+    ENDIF
+    FMT(n^/n^_)
+  ENDIF
 endphoneme
 
 phoneme N
@@ -138,6 +196,37 @@ endphoneme
 phoneme l
   import_phoneme base1/l
   nopause
+endphoneme
+
+phoneme l^    // palatal l, e.g. Italian **g**li
+  liquid
+  ipa ʎ
+  lengthmod 7
+  Vowelout f1=0 f2=2500 300 500 f3=100 80 len=60 lenadd rate colr=1
+  length 100
+
+  NextVowelStarts
+    VowelStart(l^/j2@)
+    VowelStart(l^/j2a)
+    VowelStart(l^/j2e)
+    VowelStart(l^/j2i)
+    VowelStart(l^/j2o)
+    VowelStart(l^/j2u)
+  EndSwitch
+
+  IF prevPh(isPause) THEN
+    FMT(l^/_l^)
+  ENDIF
+
+  FMT(l^/l^)
+endphoneme
+
+phoneme l.
+  liquid rfx
+  ipa ɭ
+  lengthmod 7
+  Vowelout f1=0 f2=1800 -300 300  f3=-300 80 rms=20 colr=3
+  FMT(l^/l_rfx)
 endphoneme
 
 phoneme p
@@ -223,7 +312,7 @@ phoneme t.
   ipa ʈ
   voicingswitch d.
   Vowelin f1=0  f2=1800 -300 300  f3=-400 80
-  Vowelout f1=0 f2=1800 -300 250  f3=-400 80  rms=20 colr=2
+  Vowelout f1=0 f2=1800 -300 250  f3=-400 80  rms=20 colr=3
 
   // phrase-medially, a word-final stop is voiced before a vowel
   IF thisPh(isWordEnd) AND nextPh(isVowel) THEN
@@ -240,7 +329,7 @@ phoneme d.
   voicingswitch t.
   ipa ɖ
   Vowelin f1=1  f2=1800 -300 300  f3=-300 80
-  Vowelout f1=1 f2=1800 -300 300  f3=-400 80 colr=2
+  Vowelout f1=1 f2=1800 -300 300  f3=-400 80 colr=3
 
   IF PreVoicing THEN
     FMT(d/xdr)

@@ -581,6 +581,18 @@ Allow a greater maximum rate of change of formant frequencies.
 
 Indicates a glottal stop.
 
+	colr=<integer>
+
+`Vowelout` only. Colours the whole of the preceding vowel, not just its final
+transition.
+
+1: palatal. f1 is lowered by 5% and f2 raised by 6%.
+
+2: retroflex. f3, f4, and f5 are lowered by 6%.
+
+3: retroflex with a stronger effect. f2 is raised by 5%, f3 lowered by 8%, and
+f4 and f5 lowered by 6%.
+
 
 ## Customization of sound source files
 

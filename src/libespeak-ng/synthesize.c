@@ -548,11 +548,12 @@ int FormantTransition2(frameref_t *seq, int *n_frames, unsigned int data1, unsig
 	int flags;
 	int vcolour;
 
-	#define N_VCOLOUR 2
+	#define N_VCOLOUR 3
 	// percentage change for each formant in 256ths
 	static const short vcolouring[N_VCOLOUR][5] = {
 		{ 243, 272, 256, 256, 256 }, // palatal consonant follows
 		{ 256, 256, 240, 240, 240 }, // retroflex
+		{ 256, 269, 236, 240, 240 }, // retroflex, with a raised F2 (+5%) and a lower F3 (-8%)
 	};
 
 	frame_t *fr = NULL;
