@@ -266,6 +266,14 @@ static int SetAlternateTranslator(const char *new_language, Translator **transla
 	int new_phoneme_tab;
 
 	if ((new_phoneme_tab = SelectPhonemeTableName(new_language)) >= 0) {
+		// If there is a phoneme table called "<new language>-<phoneme table of this voice>" then use it
+		// instead, so that loanwords can be spoken with the sounds of the voice's own language.
+		char loan_table[2*N_PHONEME_TAB_NAME];
+		int loan_phoneme_tab;
+		snprintf(loan_table, sizeof(loan_table), "%s-%s", new_language, phoneme_tab_list[voice->phoneme_tab_ix].name);
+		if ((loan_phoneme_tab = SelectPhonemeTableName(loan_table)) >= 0)
+			new_phoneme_tab = loan_phoneme_tab;
+
 		if ((*translator != NULL) && (strcmp(new_language, translator_language) != 0)) {
 			// we already have an alternative translator, but not for the required language, delete it
 			DeleteTranslator(*translator);
@@ -281,8 +289,8 @@ static int SetAlternateTranslator(const char *new_language, Translator **transla
 				new_phoneme_tab = -1;
 				translator_language[0] = 0;
 			}
-			(*translator)->phoneme_tab_ix = new_phoneme_tab;
 		}
+		(*translator)->phoneme_tab_ix = new_phoneme_tab;
 	}
 	if (*translator != NULL)
 		(*translator)->phonemes_repeat[0] = 0;
