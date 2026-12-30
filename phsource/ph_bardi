@@ -131,13 +131,15 @@ phoneme n
     FMT(klatt/n)
   ENDIF
 
+  // n/na etc have a weak nasal which opens into the vowel at once, like a tap;
+  // the _bcj versions have a stronger low hum, F2 at 1400 Hz, and a gentler release
   NextVowelStarts
-    VowelStart(n/n@)
-    VowelStart(n/na)
-    VowelStart(n/ne)
-    VowelStart(n/ni)
-    VowelStart(n/no)
-    VowelStart(n/nu)
+    VowelStart(n/n@_bcj)
+    VowelStart(n/na_bcj)
+    VowelStart(n/ne_bcj)
+    VowelStart(n/ni_bcj)
+    VowelStart(n/no_bcj)
+    VowelStart(n/nu_bcj)
   EndSwitch
 
   IF nextPh(isPause2) AND prevPh(isVowel) THEN   // at the end of a phrase
@@ -149,9 +151,9 @@ phoneme n
   IF prevPh(isNotVowel) AND nextPhW(isLiquid) THEN
     FMT(n/nj)
   ELIF prevPh(isPause) OR prevPh(n) THEN
-    FMT(n/_n)
+    FMT(n/_n_bcj)
   ELIF nextPh(isNotVowel) THEN
-    FMT(n/n_)
+    FMT(n/nc_bcj)
   ENDIF
 endphoneme
 
@@ -234,14 +236,26 @@ phoneme N    // base1/N has F2 at 2550 Hz, which sounds like [n^]; the _bcj file
     FMT(klatt/nn)
   ENDIF
 
-  NextVowelStarts
-    VowelStart(nn/nn@_bcj)
-    VowelStart(nn/nna_bcj)
-    VowelStart(nn/nne_bcj)
-    VowelStart(nn/nni_bcj)
-    VowelStart(nn/nno_bcj)
-    VowelStart(nn/nnu_bcj)
-  EndSwitch
+  IF prevPh(isVowel) THEN
+    // longer and louder, with a slower release, or it sounds like [g]
+    NextVowelStarts
+      VowelStart(nn/nn@_bcj2)
+      VowelStart(nn/nna_bcj2)
+      VowelStart(nn/nne_bcj2)
+      VowelStart(nn/nni_bcj2)
+      VowelStart(nn/nno_bcj2)
+      VowelStart(nn/nnu_bcj2)
+    EndSwitch
+  ELSE
+    NextVowelStarts
+      VowelStart(nn/nn@_bcj)
+      VowelStart(nn/nna_bcj)
+      VowelStart(nn/nne_bcj)
+      VowelStart(nn/nni_bcj)
+      VowelStart(nn/nno_bcj)
+      VowelStart(nn/nnu_bcj)
+    EndSwitch
+  ENDIF
 
   IF nextPh(isPause2) AND prevPh(isVowel) THEN   // at the end of a phrase
     length 160
@@ -260,6 +274,33 @@ endphoneme
 phoneme l
   import_phoneme base1/l
   nopause
+endphoneme
+
+phoneme l/    // [l] becomes this when it is not before a vowel
+  liquid
+  lengthmod 7
+
+  IF nextPh(isVowel) THEN
+    ChangePhoneme(l)
+  ENDIF
+
+  IF nextPh(isPause2) THEN   // at the end of a phrase: a steady clear l. base1/l/ has an English "dark l"
+    Vowelout f1=1 f2=1500 -200 200  f3=0 80  len=40 rms=30
+    length 175
+    FMT(l/l_bcj_)
+  ENDIF
+
+  // before a consonant: slightly dark, and F2 follows the vowel before it
+  length 100
+  IF prevPh(#o) OR prevPh(#u) THEN
+    Vowelout f1=1 f2=1060 -200 200  f3=-100 80  len=40 rms=30
+    FMT(l/lo_bcj)
+  ELIF prevPh(#i) THEN
+    Vowelout f1=1 f2=1480 -400 200  f3=-100 80  len=40 rms=30
+    FMT(l/li_bcj)
+  ENDIF
+  Vowelout f1=1 f2=1320 -200 200  f3=-100 80  len=40 rms=30
+  FMT(l/la_bcj)
 endphoneme
 
 phoneme l^    // palatal l, e.g. Italian **g**li
@@ -282,6 +323,11 @@ phoneme l^    // palatal l, e.g. Italian **g**li
     FMT(l^/_l^)
   ENDIF
 
+  IF nextPh(isPause2) THEN   // at the end of a phrase: longer, and more like [l], or it sounds like [j]
+    length 190
+    FMT(l^/l^_bcj_)
+  ENDIF
+
   FMT(l^/l^)
 endphoneme
 
@@ -290,6 +336,11 @@ phoneme l.
   ipa ɭ
   lengthmod 7
   Vowelout f1=0 f2=1800 -300 300  f3=-50 80 rms=20 colr=3
+  IF nextPh(isPause2) THEN   // at the end of a phrase: longer, with lower F2 and F3, or it sounds like [l^]
+    Vowelout f1=0 f2=1400 -300 300  f3=-300 80 len=70 rms=25 colr=3
+    length 200
+    FMT(l^/l_rfx_bcj_)
+  ENDIF
   FMT(l^/l_rfx_bcj)    // copy of l^/l_rfx with F3 raised from 1900 to 2280 Hz, or it sounds like [r.]
 endphoneme
 
@@ -412,6 +463,9 @@ phoneme r.   // single r: a smooth glide, slightly retroflex (F3 falls to about 
   lengthmod 7
   ipa ɻ
   length 60
+  IF nextPh(isPause2) THEN   // longer at the end of a phrase
+    length 210
+  ENDIF
   Vowelin  f1=0  f2=1400 -300 300  f3=-300 80 len=40
   Vowelout f1=0  f2=1400 -300 300  f3=-300 80 len=40
   FMT(vwl_en_us/3_us2)
@@ -438,5 +492,8 @@ phoneme R2   // this is [R] from Slovak/Czech for word final trills
   ipa r
   Vowelin  f1=0  f2=1700 -300 300  f3=-300 80
   Vowelout f1=2  f2=1700 -300 300  f3=-300 80 brk
+  IF nextPh(isPause2) THEN   // longer at the end of a phrase
+    length 165
+  ENDIF
   FMT(r3/r_trill) addWav(r3/r_trill.wav, 50)
 endphoneme
